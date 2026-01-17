@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Profile - LibPro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { margin: 0; font-family: 'Segoe UI', sans-serif; background: #b4a3c3; display: flex; height: 100vh; }
+        .sidebar { width: 260px; background: rgba(255, 255, 255, 0.2); padding: 30px 20px; border-right: 1px solid rgba(255,255,255,0.3); backdrop-filter: blur(10px); }
+        .nav-link { display: block; padding: 12px; color: #2d0b5a; text-decoration: none; border-radius: 10px; margin-bottom: 10px; }
+        .nav-link.active { background: #8a2be2; color: white; }
+        
+        .main-content { flex: 1; padding: 40px; display: flex; justify-content: center; align-items: flex-start; overflow-y: auto; }
+        .profile-card { background: rgba(255, 255, 255, 0.4); backdrop-filter: blur(15px); padding: 40px; border-radius: 25px; width: 100%; max-width: 700px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border: 1px solid rgba(255,255,255,0.5); }
+        
+        /* Updated Row Style for more space */
+        .info-row { 
+            display: flex; 
+            align-items: center; 
+            padding: 18px 0; 
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2); 
+        }
+        .label { 
+            width: 220px; /* Label ki width badha di taki data thoda dur dikhe */
+            font-weight: bold; 
+            color: #4b0082; 
+            flex-shrink: 0; 
+        }
+        .value { 
+            color: #333; 
+            font-weight: 500;
+        }
+
+        /* Back Button with New Color */
+        .back-btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 12px 40px;
+            background: #2d0b5a; /* Naya Dark Purple color jo LibPro theme se match karta hai */
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(45, 11, 90, 0.3);
+        }
+        .back-btn:hover {
+            background: #4b0082;
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(45, 11, 90, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h2 style="color: #2d0b5a;">LibPro</h2>
+        <a href="/dashboard" class="nav-link"><i class="fas fa-columns"></i> Dashboard</a>
+        <a href="/profile" class="nav-link active"><i class="fas fa-user"></i> Profile</a>
+        <a href="/logout" class="nav-link" style="color: #ef4444;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+
+    <div class="main-content">
+        <div class="profile-card">
+            <h2 style="text-align: center; color: #2d0b5a; margin-bottom: 30px;">
+                <i class="fas fa-user-circle"></i> My Profile
+            </h2>
+            
+            <div class="info-row"><span class="label">Student ID:</span> <span class="value">#LIB-{{ user.id }}</span></div>
+            <div class="info-row"><span class="label">Full Name:</span> <span class="value">{{ user.name }}</span></div>
+            <div class="info-row"><span class="label">Email Address:</span> <span class="value">{{ user.email }}</span></div>
+            <div class="info-row"><span class="label">Password:</span> <span class="value">********</span></div>
+            <div class="info-row"><span class="label">Class:</span> <span class="value">{{ user.class }}</span></div>
+            <div class="info-row"><span class="label">Branch:</span> <span class="value">{{ user.branch }}</span></div>
+            <div class="info-row"><span class="label">Gender:</span> <span class="value">{{ user.gender }}</span></div>
+            <div class="info-row"><span class="label">Mobile No:</span> <span class="value">{{ user.mobile_no }}</span></div>
+            <div class="info-row"><span class="label">Address:</span> <span class="value">{{ user.address }}</span></div>
+            <div class="info-row"><span class="label">Member Since:</span> <span class="value">{{ user.member_since if user.member_since else '2026-01-14' }}</span></div>
+
+            <div style="text-align: center;">
+                <a href="/dashboard" class="back-btn">
+                    <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
